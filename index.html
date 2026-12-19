@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal profile for Aditya Pratap Singh Chandel.">
+  <title>Aditya Pratap Singh Chandel | Developer</title>
+  <style>
+    :root {
+      --bg: #E4EEEA;
+      --card: #FFFFFF;
+      --border: #A9CDB8;
+      --text: #123B36;
+      --accent: #3E8E7E;
+      --soft: #f1f7f4;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0B2421;
+      --card: #123B36;
+      --border: #3E8E7E;
+      --text: #E4EEEA;
+      --accent: #A9CDB8;
+      --soft: #173f39;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 10% 5%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 28rem), var(--bg);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--text);
+      text-underline-offset: 3px;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [role="tab"]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .profile {
+      position: relative;
+      width: min(100%, 760px);
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 55px rgba(11, 36, 33, .15);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 11px;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+    }
+
+    .theme-toggle:hover {
+      background: var(--soft);
+    }
+
+    .theme-icon {
+      font-size: 1.1rem;
+    }
+
+    header {
+      padding: 52px 82px 30px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--card);
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--card);
+      box-shadow: 0 0 0 2px var(--accent);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      line-height: 1.16;
+      letter-spacing: -.03em;
+    }
+
+    .role {
+      margin: 8px 0 15px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .badges,
+    .tags,
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .badge,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .badge {
+      background: var(--soft);
+    }
+
+    .tabs {
+      padding: 22px clamp(18px, 5vw, 38px) 12px;
+    }
+
+    [role="tablist"] {
+      display: flex;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    [role="tab"] {
+      flex: 1;
+      padding: 10px 8px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-weight: 750;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .panel {
+      min-height: 295px;
+      padding: 22px 2px 4px;
+      animation: enter .22s ease-out both;
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    h2 {
+      margin: 0 0 9px;
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0 0 13px;
+    }
+
+    .more {
+      margin-top: 14px;
+    }
+
+    .more summary {
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .more div {
+      padding: 10px 0 0;
+    }
+
+    .projects {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--soft);
+    }
+
+    .project h3 {
+      margin: 0 0 7px;
+      font-size: 1.02rem;
+    }
+
+    .project p {
+      font-size: .93rem;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      font-size: .78rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 14px 0 22px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+
+    .email {
+      overflow-wrap: anywhere;
+      font-weight: 700;
+    }
+
+    .copy {
+      flex: none;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--card);
+      font-weight: 750;
+    }
+
+    .copy:hover {
+      filter: brightness(.95);
+    }
+
+    .links {
+      justify-content: flex-start;
+    }
+
+    .link {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .note {
+      font-size: .82rem;
+      color: var(--text);
+      opacity: .8;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 2;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--card);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+      transform: translate(-50%, 130%);
+      opacity: 0;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width:520px) {
+      body {
+        padding: 12px;
+      }
+
+      .profile {
+        border-radius: 18px;
+      }
+
+      header {
+        padding: 66px 20px 25px;
+      }
+
+      .tabs {
+        padding: 18px 18px 10px;
+      }
+
+      .contact-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .copy {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="profile" aria-label="Aditya Pratap Singh Chandel profile">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"
+      aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">☾</span><span>Theme</span></button>
+    <header>
+      <div class="avatar" aria-label="Aditya Pratap Singh Chandel initials">AP</div>
+      <h1>Aditya Pratap Singh Chandel</h1>
+      <p class="role">Frontend &amp; Full-Stack Developer</p>
+      <div class="badges" aria-label="Core skills"><span class="badge">React.js</span><span class="badge">REST
+          API</span><span class="badge">Node.js</span></div>
+    </header>
+    <div class="tabs">
+      <div role="tablist" aria-label="Profile sections">
+        <button id="tab-about" role="tab" type="button" aria-selected="true" aria-controls="panel-about"
+          tabindex="0">About</button>
+        <button id="tab-projects" role="tab" type="button" aria-selected="false" aria-controls="panel-projects"
+          tabindex="-1">Projects</button>
+        <button id="tab-contact" role="tab" type="button" aria-selected="false" aria-controls="panel-contact"
+          tabindex="-1">Contact</button>
+      </div>
+      <section id="panel-about" class="panel" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+        <h2>About</h2>
+        <p>Results-driven software developer experienced in full-stack web applications, responsive frontend interfaces,
+          RESTful APIs, JWT authentication, and Redux Toolkit.</p>
+        <details class="more">
+          <summary>Show More</summary>
+          <div>
+            <p>Experience includes Mishi Technologies and Vate Software Systems. Studied Computer Science &amp;
+              Engineering at Chandigarh University.</p>
+            <p>Technical foundation includes React.js, Node.js, Express.js, MongoDB, JavaScript, TypeScript, Tailwind
+              CSS, and Socket.io.</p>
+          </div>
+        </details>
+      </section>
+      <section id="panel-projects" class="panel" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" hidden>
+        <h2>Projects</h2>
+        <div class="projects">
+          <article class="project">
+            <h3>Loopback <span aria-hidden="true">—</span> Multimodal AI Interview Platform</h3>
+            <p>Privacy-first interview platform with in-browser speech recognition, prosody analysis, and a
+              system-design grader grounded in React Flow topology.</p>
+            <div class="tags" aria-label="Loopback technologies"><span class="tag">React 18</span><span
+                class="tag">TypeScript</span><span class="tag">Web Speech/Audio APIs</span><span class="tag">React
+                Flow</span><span class="tag">Express</span><span class="tag">Socket.io</span><span
+                class="tag">MongoDB</span><span class="tag">Gemini/OpenAI</span><span class="tag">Tailwind</span><span
+                class="tag">Vite</span><span class="tag">Vercel</span></div>
+          </article>
+          <article class="project">
+            <h3>Canvasly <span aria-hidden="true">—</span> Real-Time Collaborative Whiteboard</h3>
+            <p>Real-time multi-user whiteboard supporting drawing, selecting, resizing, pan/zoom, presence, snapshots,
+              and CRUD operations.</p>
+            <div class="tags" aria-label="Canvasly technologies"><span class="tag">React 18</span><span
+                class="tag">TypeScript</span><span class="tag">Canvas 2D</span><span class="tag">Zustand</span><span
+                class="tag">Socket.io</span><span class="tag">Express</span><span class="tag">Tailwind</span><span
+                class="tag">Vite</span></div>
+          </article>
+        </div>
+      </section>
+      <section id="panel-contact" class="panel" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" hidden>
+        <h2>Contact</h2>
+        <p>Get in touch by email or through the profile links.</p>
+        <div class="contact-row"><a class="email"
+            href="mailto:adityasinghc515@gmail.com">adityasinghc515@gmail.com</a><button class="copy" id="copy-email"
+            type="button"><span aria-hidden="true">⧉</span> <span id="copy-label">Copy Email</span></button></div>
+        <div class="links"><a class="link" href="https://github.com/ADITYACHANDEL10">GitHub</a><a class="link"
+            href="https://www.linkedin.com/in/aditya-chandel10/">LinkedIn</a></div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">Email copied to clipboard.</div>
+  <script>
+    (() => {
+      const root = document.documentElement, toggle = document.getElementById('theme-toggle'), icon = toggle.querySelector('.theme-icon');
+      const applyTheme = (theme) => {root.dataset.theme = theme; const dark = theme === 'dark'; toggle.setAttribute('aria-pressed', String(dark)); toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`); icon.textContent = dark ? '☀' : '☾';};
+      let stored; try {stored = localStorage.getItem('profile-theme');} catch (_) { } applyTheme(stored === 'dark' || stored === 'light' ? stored : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      toggle.addEventListener('click', () => {const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(next); try {localStorage.setItem('profile-theme', next);} catch (_) { } });
+      const tabs = [...document.querySelectorAll('[role="tab"]')], panels = [...document.querySelectorAll('[role="tabpanel"]')];
+      const activate = (tab, focus = false) => {tabs.forEach((item, i) => {const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; panels[i].hidden = !selected;}); if (focus) tab.focus();};
+      tabs.forEach((tab, index) => {tab.addEventListener('click', () => activate(tab)); tab.addEventListener('keydown', (event) => {let next; if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabs.length - 1) % tabs.length; else if (event.key === 'Home') next = 0; else if (event.key === 'End') next = tabs.length - 1; else return; event.preventDefault(); activate(tabs[next], true);});});
+      const email = 'adityasinghc515@gmail.com', button = document.getElementById('copy-email'), label = document.getElementById('copy-label'), toast = document.getElementById('toast'); let toastTimer;
+      const showToast = (message) => {toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);};
+      const fallback = () => {const input = document.createElement('textarea'); input.value = email; input.setAttribute('readonly', ''); input.style.cssText = 'position:fixed;opacity:0'; document.body.append(input); input.select(); let copied = false; try {copied = document.execCommand('copy');} catch (_) { } input.remove(); return copied;};
+      button.addEventListener('click', async () => {let copied = false; try {if (navigator.clipboard?.writeText) {await navigator.clipboard.writeText(email); copied = true;} else copied = fallback();} catch (_) {copied = fallback();} if (copied) {label.textContent = '✓ Copied!'; showToast('Email copied to clipboard.'); setTimeout(() => label.textContent = 'Copy Email', 2000);} else showToast('Could not copy email. Please select it manually.');});
+    })();
+  </script>
+</body>
+
+</html>
